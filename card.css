@@ -1,0 +1,10 @@
+body {
+    margin: 0;
+    padding: 24px;
+    background: #f2f4f7;
+}
+
+card-component {
+    display: block;
+    max-width: 480px;
+}

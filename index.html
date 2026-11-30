@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Карточки с контентом</title>
+    <link rel="stylesheet" href="card.css">
+</head>
+<body>
+
+<template id="card-tpl">
+    <style>
+        :host { display: block; margin-bottom: 16px; }
+        .card { border: 1px solid #d5d5d5; border-radius: 10px; padding: 16px; background: #fff; }
+        .head { border-bottom: 1px solid #eee; margin-bottom: 10px; }
+        .body { font: 15px/1.5 Arial, sans-serif; }
+        .body ::slotted(img) { max-width: 100%; border-radius: 6px; margin-top: 8px; display: block; }
+    </style>
+    <article class="card">
+        <div class="head"><slot name="header"></slot></div>
+        <div class="body"><slot name="content"></slot></div>
+    </article>
+</template>
+
+<card-component>
+    <h2 slot="header">Первая карточка</h2>
+    <p slot="content">Просто текст внутри слота content.</p>
+</card-component>
+
+<card-component>
+    <h2 slot="header">Вторая карточка</h2>
+    <p slot="content">Тут уже текст и картинка.</p>
+    <img slot="content" src="img.jpg" alt="картинка">
+</card-component>
+
+<script src="card.js"></script>
+</body>
+</html>
